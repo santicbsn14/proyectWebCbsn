@@ -1,37 +1,53 @@
 import React from "react";
-import './instalaciones.css'
-import morteoPort from '../imagenes/morteo-port.webp'
-import espacioMorteo from '../imagenes/morteouno.webp'
-import espacioMorteoDos from '../imagenes/morteodos.webp'
-import espacioMorteoTres from '../imagenes/morteotres.webp'
-function Morteo(){
-    return(
-    <main className="mainSports" style={{marginTop:'8rem'}}>
-      <img src={morteoPort} className="portadaBs col-lg-12 " alt="portadaBas" style={{marginTop:'8rem'}}/>
-      <section className="container-fluid" >
-    <div className="row">
-      <div  class="contenedor col-lg-6 col-md-12 col-sm-12 row g-3" style={{fontSize:'12px', marginTop:'14px'}}>
-        <h4 >Espacios</h4>
-            <div className="mx-auto"   >
-              <strong>Nuestro club de campo, ubicado en la RN9 KM 234 es un espacio que ofrece todos los servicios necesarios para pasar un día de actividades al aire libre. Con increíbles piletas, quinchos con parrillas, jardines, calesita para los más chicos, vestuarios con duchas y muchos más.</strong>
-            </div>
-            <div className="mx-auto" >
-             <img className="fotosCamping" src={espacioMorteoTres} alt="" />
-             <p className="textosPie">Contamos con una gran cantidad de mesas, rodeada de parrillas y canillas de agua, para que tengas las necesidades basicas a la hora de la comida</p>
-            </div>
-            <div className="mx-auto" >
-            <img className="fotosCamping" src={espacioMorteoDos} alt="" />
-            <p className="textosPie">Hermoso quincho abierto, que funciona como el "patio" de la cantina para que te sientes a disfrutar de los servicios de la misma</p>
-            </div>
-            <div className="mx-auto" >
-            <img className="fotosCamping" src={espacioMorteo} alt="" />
-            </div>
-      </div>
-      
+import '../Instalaciones/instalaciones.css';
+import morteoPort from '../imagenes/morteo-port.webp';
+import morteoUno from '../imagenes/morteouno.webp';
+import morteoDos from '../imagenes/morteodos.webp';
+import morteoTres from '../imagenes/morteotres.webp';
 
-      </div>
+const FOTOS = [
+  { src: morteoTres, caption: 'Gran cantidad de mesas rodeadas de parrillas y canillas.' },
+  { src: morteoDos, caption: 'Quincho abierto que funciona como patio de la cantina.' },
+  { src: morteoUno, caption: null },
+];
+
+function Morteo() {
+  return (
+    <main className="inst-page">
+      <section className="inst-hero">
+        <img src={morteoPort} alt="Sede Morteo" />
+        <div className="inst-hero__overlay" />
+        <div className="inst-hero__content">
+          <span className="section-label">Instalaciones</span>
+          <h1 className="inst-hero__title">Sede Morteo</h1>
+        </div>
       </section>
-  </main>
-    )
+
+      <div className="inst-body">
+        <div className="inst-gallery">
+          <h4>Espacios</h4>
+          <p className="inst-intro">
+            La Sede Morteo, ubicada en Av. Morteo 20, es otro de los espacios del club con instalaciones para actividades deportivas y sociales.
+          </p>
+          <div className="inst-fotos">
+            {FOTOS.map((f, i) => (
+              <div className="inst-foto-item" key={i}>
+                <img src={f.src} alt={f.caption || `Foto ${i + 1}`} loading="lazy" />
+                {f.caption && <p>{f.caption}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ padding: '1rem 0' }}>
+          <p style={{ color: 'var(--gray-500)', fontSize: '0.95rem' }}>
+            Para más información sobre esta sede, contactate con la secretaría del club.
+          </p>
+          <a href="/contacto" className="btn-cbsn" style={{ display: 'inline-flex', marginTop: '1.5rem' }}>Ir a contacto</a>
+        </div>
+      </div>
+    </main>
+  );
 }
-export default Morteo
+
+export default Morteo;

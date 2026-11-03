@@ -1,56 +1,48 @@
 import React, { useEffect, useState } from "react";
 import { getWeeklySchedules } from "../../client";
 import './agendaListContainer.css';
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function AgendaListContainer() {
   const [agendas, setAgendas] = useState([]);
   const navigate = useNavigate();
 
-useEffect(() => {
-  async function fetchAgendas() {
-    const data = await getWeeklySchedules();
-    // ✅ Filtramos agendas que no tienen eventos
-    const agendasConEventos = data.filter(a => Array.isArray(a.events) && a.events.length > 0);
-    setAgendas(agendasConEventos.slice(0, 2)); // Mostramos solo las 2 últimas
-  }
+  useEffect(() => {
+    async function fetchAgendas() {
+      const data = await getWeeklySchedules();
+      const conEventos = data.filter(a => Array.isArray(a.events) && a.events.length > 0);
+      setAgendas(conEventos.slice(0, 4));
+    }
+    fetchAgendas();
+  }, []);
 
-  fetchAgendas();
-}, []);
+  if (agendas.length === 0) return null;
 
   return (
-    <section className="agenda-preview-section">
-      <div className="agenda-preview-header">
-        <h3 className="agenda-preview-title">Agenda deportiva</h3>
-      </div>
-
-      <div className="agenda-preview-cards">
-        {agendas.map((agenda) => (
-          <div
-            className="agenda-preview-card clickable"
-            key={agenda._id}
-            onClick={() => navigate(`/agenda/${agenda._id}`)}
-          >
-            {agenda.coverImage && (
-              <img src={agenda.coverImage} alt="agenda portada" className="agenda-card-img" />
-            )}
-
-            <div className="agenda-card-body">
-              <h4>{agenda.title}</h4>
-              <p className="agenda-preview-dates">
-                {agenda.startDate} al {agenda.endDate}
-              </p>
-              <p className="agenda-preview-count">{agenda.events?.length || 0} eventos programados</p>
-              <div className="agenda-preview-sports">
-                {[...new Set(agenda.events.map(e => e.sport?.name))].map((sport, i) => (
-                  <span key={i} className="sport-badge">{sport}</span>
-                ))}
-              </div>
+    <div className="agenda-grid">
+      {agendas.map((agenda) => (
+        <article
+          key={agenda._id}
+          className="agenda-card"
+          onClick={() => navigate(`/agenda/${agenda._id}`)}
+        >
+          {agenda.coverImage
+            ? <img src={agenda.coverImage} alt={agenda.title} className="agenda-card__img" />
+            : <div className="agenda-card__img-placeholder">Sin imagen</div>
+          }
+          <div className="agenda-card__body">
+            <h3 className="agenda-card__title">{agenda.title}</h3>
+            <p className="agenda-card__dates">{agenda.startDate} — {agenda.endDate}</p>
+            <p className="agenda-card__count">{agenda.events?.length || 0} eventos programados</p>
+            <div className="agenda-card__sports">
+              {[...new Set(agenda.events.map(e => e.sport?.name))].filter(Boolean).map((sport, i) => (
+                <span key={i} className="sport-badge">{sport}</span>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
-    </section>
+        </article>
+      ))}
+    </div>
   );
 }
 

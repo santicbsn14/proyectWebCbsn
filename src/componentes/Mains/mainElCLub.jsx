@@ -1,25 +1,34 @@
-import React from "react";
 import './main.css';
-import {Link} from 'react-router-dom'
+import { Link } from "react-router-dom";
+import mainHistoria from '../imagenes/fotoHistoriaAsideCuatro.jpg';
+import mainAutoridades from '../imagenes/main.webp';
+import port from '../imagenes/fotoHistoriaAsideTres.webp';
+const ITEMS = [
+  { label: 'Historia',     img: mainHistoria,     to: '/historia' },
+  { label: 'Autoridades',  img: mainAutoridades,  to: '/autoridades' },
+];
 
-import historiaMain from '../imagenes/mainHistoria.webp';
-import autoridadesMain from '../imagenes/mainAutoridades.webp';
-function MainElClub(){
-    return(
-    <main style={{marginTop:'11rem'}} className="container-fluid mainSports">
-        <div className="row" >
-        <div className="col-lg-4 col-md-12 col-sm-12 mx-auto">
-            <Link to='/historia'>
-            <img src={historiaMain} className="imgMain" alt="" />
-            </Link>
-            </div>
-            <div className="col-lg-4 col-md-12 col-sm-12 mx-auto">
-                <Link to='/autoridades'>
-                <img src={autoridadesMain} className="imgMain" alt="" />
-                </Link>
-            </div>
+function MainElClub() {
+  return (
+    <main>
+      <section className="page-hero">
+        <img src={port} className="page-hero__img" alt="" />
+        <div className="page-hero__overlay" />
+        <div className="page-hero__content">
+          <span className="section-label">Club Belgrano San Nicolás</span>
+          <h1 className="page-hero__title">El Club</h1>
         </div>
-   </main>
-    )
+      </section>
+      <div className="main-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))' }}>
+        {ITEMS.map(({ label, img, to }) => (
+          <Link key={to} to={to} className="main-card">
+            <img src={img} alt={label} loading="lazy" />
+            <span className="main-card__label">{label}</span>
+          </Link>
+        ))}
+      </div>
+    </main>
+  );
 }
-export default MainElClub
+
+export default MainElClub;

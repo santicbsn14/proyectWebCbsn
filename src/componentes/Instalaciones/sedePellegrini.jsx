@@ -1,69 +1,116 @@
-import React from "react";
-import './instalaciones.css'
-import portPellegrini from '../imagenes/sede-pellegrini-port.webp'
-import fortunatoBonelli from '../imagenes/fortunato-bonelli.webp'
-import sociosFundadores from '../imagenes/socios-fundadores.webp'
-import quinchoNuevo from '../imagenes/quincho-nuevo.webp'
-function SedePellegrini(){
-    return(
-    <main className="mainSports" style={{marginTop:'8rem'}}>
-      <img src={portPellegrini} className="portadaBs col-lg-12 " alt="portadaBas" style={{paddingTop: '10rem' }}/>
-    <section className="container-fluid" >
-    <div className="row">
-    <div  class="contenedor col-lg-6 col-md-12 col-sm-12 row g-3" style={{fontSize:'12px', marginTop:'14px'}}>
-        <h4 >Espacios</h4>
-            <div className="mx-auto"   >
-              <strong>Nuestro club de campo, ubicado en la RN9 KM 234 es un espacio que ofrece todos los servicios necesarios para pasar un día de actividades al aire libre. Con increíbles piletas, quinchos con parrillas, jardines, calesita para los más chicos, vestuarios con duchas y muchos más.</strong>
+import React, { useState } from "react";
+import emailjs from "emailjs-com";
+import '../Instalaciones/instalaciones.css';
+import '../Deportes/sports.css';
+import portPellegrini from '../imagenes/sede-pellegrini-port.webp';
+import fortunatoBonelli from '../imagenes/fortunato-bonelli.webp';
+import sociosFundadores from '../imagenes/socios-fundadores.webp';
+import quinchoNuevo from '../imagenes/quincho-nuevo.webp';
+
+const SERVICE_ID  = 'service_48vpef8';
+const TEMPLATE_ID = 'template_k6x5n0i';
+const PUBLIC_KEY  = 'hRSiJamaLq6Y7oKoj';
+
+const FOTOS = [
+  { src: fortunatoBonelli, caption: 'Estadio "Fortunato Bonelli" — básquet y voley.' },
+  { src: sociosFundadores, caption: 'Estadio cerrado "Socios Fundadores" — handball, patín y futsal.' },
+  { src: quinchoNuevo, caption: 'Quincho cerrado inaugurado en 2022, con cocina completa y dos televisores.' },
+];
+
+function SedePellegrini() {
+  const [form, setForm] = useState({ nombre: '', email: '', motivo: 'Cumpleaños', mensaje: '' });
+  const [notification, setNotification] = useState(null);
+  const [sending, setSending] = useState(false);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.id]: e.target.value });
+
+  const notify = (msg, type) => {
+    setNotification({ msg, type });
+    setTimeout(() => setNotification(null), 3000);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSending(true);
+    emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+      name:     form.nombre,
+      email:    form.email,
+      message:  `Reserva de quincho — Sede Pellegrini\nMotivo: ${form.motivo}\n\n${form.mensaje}`,
+      provincia: '',
+      localidad: '',
+    }, PUBLIC_KEY)
+    .then(() => {
+      notify('Reserva enviada con éxito ✅', 'success');
+      setForm({ nombre: '', email: '', motivo: 'Cumpleaños', mensaje: '' });
+    })
+    .catch(() => notify('Error al enviar ❌', 'error'))
+    .finally(() => setSending(false));
+  };
+
+  return (
+    <main className="inst-page">
+      {notification && <div className={`contact-toast ${notification.type}`}>{notification.msg}</div>}
+
+      <section className="inst-hero">
+        <img src={portPellegrini} alt="Sede Pellegrini" />
+        <div className="inst-hero__overlay" />
+        <div className="inst-hero__content">
+          <span className="section-label">Instalaciones</span>
+          <h1 className="inst-hero__title">Sede Pellegrini</h1>
+        </div>
+      </section>
+
+      <div className="inst-body">
+        <div className="inst-gallery">
+          <h4>Espacios</h4>
+          <p className="inst-intro">
+            Nuestra sede principal en Carlos Pellegrini 476 concentra la mayor parte de la actividad deportiva y social del club, con instalaciones modernas para todos los socios.
+          </p>
+          <div className="inst-fotos">
+            {FOTOS.map((f, i) => (
+              <div className="inst-foto-item" key={i}>
+                <img src={f.src} alt={f.caption} loading="lazy" />
+                {f.caption && <p>{f.caption}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="sport-contact">
+          <h4>Reservas de quincho</h4>
+          <p>Solo para quinchos · Máximo 3 mesas. Te respondemos al mail ingresado.</p>
+          <form className="sport-form" onSubmit={handleSubmit}>
+            <div className="sport-form__row">
+              <div className="form-field">
+                <label htmlFor="nombre">Nombre</label>
+                <input type="text" id="nombre" value={form.nombre} onChange={handleChange} required placeholder="Tu nombre" />
+              </div>
+              <div className="form-field">
+                <label htmlFor="email">Email</label>
+                <input type="email" id="email" value={form.email} onChange={handleChange} required placeholder="tu@email.com" />
+              </div>
             </div>
-            <div className="mx-auto" >
-             <img className="fotosCamping" src={fortunatoBonelli} alt="" />
-             <p className="textosPie">El gimnasio "Fortunato Bonelli" donde se realizan practicas de basquet como tambien voley</p>
-            </div>
-            <div className="mx-auto" >
-            <img className="fotosCamping" src={sociosFundadores} alt="" />
-            <p className="textosPie">Estadio cerrado "Socios Fundadores" en el cual se llevan a cabo las practicas de deportes como el Handball, Patin y Futsal</p>
-            </div>
-            <div className="mx-auto" >
-            <img className="fotosCamping" src={quinchoNuevo} alt="" />
-            <p  className="textosPie">Quincho cerrado, inagurado en el año 2022, que cuenta con la mayoria de los equipos de cocina (dos hornos, hornallas, 3 o mas parrillas, etc), y dos televisores.</p>
-            </div>
-      </div>
-      
-      
-      <form className=" col-lg-6 col-md-12 col-sm-12 row g-3 formulario mx-auto" >
-            <h4>Contactar Para Reservas</h4>
-            <p><strong>Solo para quinchos. Maximos 3(tres) mesas</strong></p>
-            <p>¡Obtendra una respuesta en la direccion del correo electronico que ingrese!</p>
-            <div className="col-md-6">
-              <label for="inputEmail4" className="form-label">Nombre</label>
-              <input type="email" className="form-control" id="inputEmail4"/> 
-            </div>
-            <div className="col-md-6">
-              <label for="inputPassword4" className="form-label">Email</label>
-              <input type="password" className="form-control" id="inputPassword4"/>
-            </div>
-            <div className="col-12">
-              <label for="inputAddress2" className="form-label">Mensaje</label>
-              <input type="text" className="form-control" style={{height: '80px'}} id="inputAddress2"/>
-            </div>
-            <div className="col-lg-12">
-              <label for="inputState" className="form-label">Motivo de reunion</label>
-              <select id="inputState" className="form-select">
-                <option selected>Cumpleaños</option>
+            <div className="form-field">
+              <label htmlFor="motivo">Motivo</label>
+              <select id="motivo" value={form.motivo} onChange={handleChange}>
+                <option>Cumpleaños</option>
                 <option>Social</option>
                 <option>Laboral</option>
                 <option>Otro</option>
               </select>
             </div>
-            <div className="col-12">
-              <button type="submit" id="probando" onclick="mensajeenviado()" className="btn btn-primary">Enviar</button>
+            <div className="form-field">
+              <label htmlFor="mensaje">Mensaje</label>
+              <textarea id="mensaje" value={form.mensaje} onChange={handleChange} required placeholder="Contanos más detalles..." />
             </div>
-      </form>
-          
-            </div> 
-
-  </section>
-  </main>
-    )
+            <button type="submit" className="btn-cbsn" style={{ alignSelf: 'flex-start' }} disabled={sending}>
+              {sending ? 'Enviando...' : 'Enviar reserva'}
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+  );
 }
-export default SedePellegrini
+
+export default SedePellegrini;

@@ -1,154 +1,301 @@
+/* ── Agenda Detail — rediseño ────────────────────────────── */
+
 .agenda-wrapper {
+  min-height: 100vh;
+  background: var(--gray-100);
+}
+
+/* ── Hero header ─────────────────────────────────────────── */
+.agenda-hero {
+  background: var(--black);
+  padding: 3rem 5vw 2.5rem;
+  border-bottom: 3px solid var(--red);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 2rem 1rem;
-}
-
-.agenda-title-container {
   text-align: center;
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+}
+.agenda-hero__logo {
+  height: 52px;
+  width: auto;
+  filter: none;
+  margin-bottom: 0.5rem;
+}
+.agenda-hero__label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.agenda-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.05;
+}
+.agenda-hero__dates {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gray-300);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.agenda-hero__dates-sep {
+  width: 30px;
+  height: 2px;
+  background: var(--red);
+  flex-shrink: 0;
 }
 
-.agenda-title {
-  font-size: 28px;
-  font-weight: bold;
-  color: red;
-}
-
-.agenda-subtitle {
-  color: #555;
-  font-size: 15px;
-}
-
+/* ── Contenido ───────────────────────────────────────────── */
 .agenda-content {
-  max-width: 860px;
-  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
 }
 
-.agenda-block {
-  padding: 1.5rem;
-  background-color: #fff;
-  border-left: 5px solid red;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+/* ── Bloque por día ──────────────────────────────────────── */
+.agenda-day-block {
+  background: var(--white);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
 }
 
-.agenda-week-title {
-  font-size: 20px;
-  color: #000;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 0.5rem;
-}/* ... tus estilos anteriores hasta agenda-week-title siguen igual ... */
+.agenda-day-header {
+  background: var(--red);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.agenda-day-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.agenda-day-num {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.1em;
+}
 
-.agenda-event-list {
+/* ── Columnas local/visitante ────────────────────────────── */
+.agenda-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+@media (max-width: 600px) {
+  .agenda-columns { grid-template-columns: 1fr; }
+}
+
+.agenda-col {
+  padding: 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.75rem;
+}
+.agenda-col.col-visitante {
+  border-left: 1px solid var(--gray-100);
+}
+@media (max-width: 600px) {
+  .agenda-col.col-visitante {
+    border-left: none;
+    border-top: 1px solid var(--gray-100);
+  }
 }
 
+.col-header {
+  margin-bottom: 0.25rem;
+}
+.col-title {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  display: inline-block;
+}
+.col-local .col-title {
+  background: rgba(200,16,46,0.1);
+  color: var(--red);
+}
+.col-visitante .col-title {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+.col-empty {
+  font-size: 0.85rem;
+  color: var(--gray-300);
+  padding: 0.5rem 0;
+}
+
+/* ── Tarjeta de evento ───────────────────────────────────── */
 .agenda-event-card {
-  border: 1px solid #eee;
-  border-radius: 6px;
-  padding: 0.6rem;
-  background-color: #fafafa;
+  border: 1px solid #EBEBEB;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--white);
+  transition: box-shadow var(--transition);
+}
+.agenda-event-card:hover {
+  box-shadow: 0 4px 20px rgba(200,16,46,0.1);
+}
+.card-local {
+  border-left: 3px solid var(--red);
+}
+.card-visitante {
+  border-left: 3px solid var(--gray-300);
 }
 
 .agenda-event-header {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+  padding: 0.75rem 0.9rem 0.5rem;
+  border-bottom: 1px solid #F5F5F5;
 }
-
 .agenda-logo {
-  height: 38px;
-  width: 65px;
+  height: 32px;
+  width: auto;
+  flex-shrink: 0;
 }
-
 .agenda-sport {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--red);
   margin: 0;
-  color: red;
-  font-weight: 600;
-  font-size: 15px;
+  line-height: 1.1;
 }
-
 .agenda-event-title {
+  font-size: 0.78rem;
+  color: var(--gray-500);
   margin: 0;
-  font-size: 13px;
-  color: #000;
+  line-height: 1.3;
 }
 
 .agenda-event-body {
-  margin-top: 0.4rem;
-  font-size: 12px;
-  color: #333;
+  padding: 0.75rem 0.9rem;
 }
-
-.agenda-event-date,
 .agenda-event-location {
-  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.agenda-event-location strong {
+  color: var(--black);
 }
 
-.agenda-tournament {
-  font-style: italic;
-  color: #666;
+/* ── Lista de partidos ───────────────────────────────────── */
+.partidos-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
-
-/* Eliminar carrusel */
-.agenda-carousel-container,
-.agenda-carousel,
-.agenda-carousel-container::before,
-.agenda-carousel-container::after,
-.carousel-button,
-.carousel-button.left,
-.carousel-button.right {
-  display: none !important;
+.partido-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed #EBEBEB;
 }
-/* --- NUEVO: agrupación por día y columnas Local/Visitante --- */
-
-.agenda-day-block { margin-top: 1.5rem; }
-
-.fecha-num { font-size: 0.9rem; color: #64748b; }
-
-.agenda-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-@media (max-width: 800px) {
-  .agenda-columns { grid-template-columns: 1fr; }
-}
-
-.agenda-col { display: flex; flex-direction: column; gap: 10px; }
-
-.col-header {
-  display: flex; align-items: center; gap: 8px;
-  margin-bottom: 4px;
-}
-
-.col-title {
-  font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .5px;
-  padding: 4px 10px; border-radius: 999px; border: 1px solid #e5e7eb; background: #f8fafc;
-}
-
-.col-empty { color: #64748b; font-size: 13px; margin: 0 0 8px 2px; }
-
-/* Diferenciación visual local/visitante (suave, conservando tu estética) */
-.card-local { background: #fcfffc; border-color: #d9f8df; }
-.card-visitante { background: #f8f9ff; border-color: #dfe4ff; }
-
-/* ya tenías estos: .agenda-event-card, .agenda-event-header, .agenda-logo, .agenda-sport, etc. */
-.partidos-lista { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
-.partido-item { display: grid; gap: 2px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 6px; }
 .partido-item:last-child { border-bottom: none; }
-.partido-main { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.partido-cat { font-weight: 500; }
-.partido-hora { font-variant-numeric: tabular-nums; font-weight: 600; }
-.partido-hora.vacio { opacity: .6; font-weight: 400; }
-.partido-detalle { font-size: 0.9rem; color: #475569; }
 
-.evento-notas { margin-top: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px; border-radius: 8px; }
+.partido-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.partido-desc {
+  font-size: 0.85rem;
+  color: var(--black);
+  line-height: 1.4;
+  flex: 1;
+}
+.partido-hora {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--red);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.partido-hora.vacio {
+  font-size: 0.75rem;
+  color: var(--gray-300);
+  font-weight: 400;
+}
+
+/* ── Notas ───────────────────────────────────────────────── */
+.evento-notas {
+  margin-top: 0.75rem;
+  background: #FFF9F9;
+  border: 1px solid #FFE0E5;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8rem;
+  color: #555;
+}
+.evento-notas strong { color: var(--red); }
+.evento-notas ul { margin: 0.3rem 0 0 1rem; padding: 0; }
+
+/* ── Estados carga / error / vacío ──────────────────────── */
+.agenda-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  text-align: center;
+  gap: 1rem;
+}
+.agenda-state p {
+  color: var(--gray-500);
+  font-size: 0.95rem;
+}
+.agenda-spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--gray-100);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Footer agenda ───────────────────────────────────────── */
+.agenda-footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--gray-300);
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

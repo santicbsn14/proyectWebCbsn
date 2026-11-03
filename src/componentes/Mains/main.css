@@ -1,54 +1,78 @@
-.imgMain {
-  height: 20rem; /* 25rem - 20% */
-  width: 22.4rem; /* 28rem - 20% */
-  padding: 1.6rem; /* 2rem - 20% */
-  transition: transform 0.3s ease;
-}
-.mainSports{
-  margin-top: 10rem;
-}
-@media(max-width:978px){
-  .imgMain {
-    height: 100%; /* 25rem - 20% */
-    width: 100%; /* 28rem - 20% */
-    padding-right:10px;
-    padding-left:10px;
-    padding-top:1rem;
-    transition: transform 0.3s ease;
-  }
-  .imgMain:hover {
-    transform: scale(1.1);
-  }
-  .filasPhotos {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-}
-.imgMain:hover {
-  transform: scale(1.1);
-}
-
-.filasPhotos {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.container-fluid {
+/* ── Mains compartido ────────────────────────────────────── */
+.page-hero {
   position: relative;
-}
-
-.container-fluid .row {
+  height: 55vh;
+  min-height: 380px;
+  overflow: hidden;
+  background: var(--black);
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-end;
 }
-
-.container-fluid .filasPhotos {
-  flex: 0 0 40%; /* 50% - 20% */
+.page-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  object-position: center 30%; /* ajustá este % hasta que se vea bien */
+}
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 20%, rgba(10,10,10,0.9) 100%);
+}
+.page-hero__content {
   position: relative;
-  padding: 8px; /* 10px - 20% */
+  z-index: 2;
+  padding: 3rem 5vw;
+}
+.page-hero__content .section-label { margin-bottom: 0.75rem; }
+.page-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
 }
 
+/* Grid de cards para mains */
+.main-grid {
+  padding: 4rem 5vw;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
 
+.main-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 4/3;
+  cursor: pointer;
+  background: var(--black);
+}
+.main-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 0.8;
+}
+.main-card:hover img {
+  transform: scale(1.05);
+  opacity: 0.6;
+}
+.main-card__label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1.5rem 1.25rem 1rem;
+  background: linear-gradient(to top, rgba(10,10,10,0.92) 60%, transparent);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  letter-spacing: 0.03em;
+  transition: color var(--transition);
+}
+.main-card:hover .main-card__label { color: var(--gold); }

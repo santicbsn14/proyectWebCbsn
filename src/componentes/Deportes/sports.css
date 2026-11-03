@@ -1,121 +1,188 @@
-
-.accordion {
-  width: 640px !important;
-  padding-bottom: 24px!important;
-  padding-top: 24px !important;
+/* ── Sport page ──────────────────────────────────────────── */
+.sport-page {
+  min-height: 100vh;
 }
 
-:hover .accordion-button {
-  color: black !important;
+.sport-page__hero {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  overflow: hidden;
+  background: var(--black);
+  display: flex;
+  align-items: flex-end;
+}
+.sport-page__hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+.sport-page__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 10%, rgba(10,10,10,0.92) 100%);
+}
+.sport-page__hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 5vw;
+}
+.sport-page__hero-content .section-label { margin-bottom: 0.75rem; }
+.sport-page__hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
 }
 
-.contenedorUno {
-  display: flex !important;
-  justify-content: space-between !important;
+/* Body layout */
+.sport-page__body {
+  padding: 4rem 5vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .sport-page__body { grid-template-columns: 1fr; gap: 2.5rem; }
 }
 
-.portadaBs{
-  width: 100% !important;
-  height: 500px !important;
-  display: block !important;
-  object-fit: fill !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  position: relative !important;
-  left: 0px !important;
+/* Horarios accordion */
+.sport-schedules h4 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  color: var(--black);
 }
 
-h4 {
-  font-size: 21px !important;
-  color: red !important;
+.schedule-accordion { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.schedule-item {
+  border: 1px solid #E0E0E0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.schedule-item__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: var(--white);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--black);
+  transition: background var(--transition);
+}
+.schedule-item__btn:hover { background: var(--gray-100); }
+.schedule-item__btn.open { background: var(--red); color: var(--white); }
+.schedule-item__chevron {
+  font-size: 0.7rem;
+  transition: transform 0.2s;
+}
+.schedule-item__btn.open .schedule-item__chevron { transform: rotate(180deg); }
+
+.schedule-item__body {
+  padding: 1.25rem;
+  background: var(--gray-100);
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.schedule-item__body.open { display: flex; }
+
+.schedule-item__meta {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.schedule-item__meta strong { color: var(--black); }
+
+.schedule-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.schedule-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  background: var(--white);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+}
+.schedule-list li strong { font-weight: 600; }
+.schedule-list li span { color: var(--red); font-weight: 600; }
+
+.empty-msg {
+  padding: 2rem;
+  text-align: center;
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  background: var(--gray-100);
+  border-radius: var(--radius);
 }
 
-.formulario {
-  width: 400px !important;
-  padding-bottom: 24px !important;
+/* Contact form */
+.sport-contact h4 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
 }
-
-.accordion-body {
-  display: flex !important;
-  flex-direction: column !important;
+.sport-contact p {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+  margin-bottom: 1.5rem;
 }
-
-p {
-  font-size: 11px !important;
+.sport-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
-
-.textoIntro {
-  padding-left: 80px !important;
-  padding-right: 80px !important;
+.sport-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
+@media (max-width: 480px) { .sport-form__row { grid-template-columns: 1fr; } }
 
-.fotoSpon {
-  width: 320px !important;
-  height: 120px !important;
-  padding-bottom: 2.6px !important;
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
-
-
- /* Modelo diseño chatgpt */
-
- /* ===== Refresh Deportes (suave + elegante) ===== */
-
-/* ===== Deportes – Theme V2: Flat / Line ===== */
-
-/* ===== Detallitos “club” (ADD-ON, sin romper tu CSS) ===== */
-
-/* Acordeón: transiciones y hover suave */
-.mainSports .accordion-button {
-  transition: background .15s ease, color .15s ease, box-shadow .15s ease;
-  border-bottom: 1px solid #eee !important;
+.form-field label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-500);
 }
-
-.mainSports .accordion-button:hover {
-  background: #fff6f6 !important;           /* rojito MUY suave */
+.form-field input,
+.form-field textarea,
+.form-field select {
+  padding: 0.75rem 1rem;
+  border: 1px solid #D0D0D0;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+  transition: border-color var(--transition);
 }
-
-/* Al abrir: “linita roja” a la izquierda y caret rojo */
-.mainSports .accordion-button:not(.collapsed) {
-  background: #fff !important;
-  box-shadow: inset 4px 0 0 #e30613 !important; /* banda roja lateral */
-}
-
-/* Caret rojo en todos los estados (Bootstrap 5) */
-.mainSports .accordion-button::after {
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23e30613'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
-}
-
-/* Cuerpo abierto: guiño de línea roja y fondo casi blanco */
-.mainSports .accordion-collapse.show .accordion-body {
-  border-left: 4px solid #e30613 !important;
-  background: #fffafa !important;
-}
-
-/* Ítems de la lista: detalle rojo al hover */
-.mainSports .list-group-item {
-  border-left: 4px solid transparent !important;
-  transition: border-color .15s ease, background .15s ease;
-}
-
-.mainSports .list-group-item:hover {
-  border-left-color: #e30613 !important;
-  background: #fcfcfc !important;
-}
-
-/* Inputs/selects: focus acorde al rojo del club */
-.mainSports .form-control:focus,
-.mainSports .form-select:focus {
-  border-color: #e30613 !important;
-  box-shadow: 0 0 0 .15rem rgba(227,6,19,.25) !important;
-}
-
-/* Botón: mismo rojo, hover un toque más oscuro */
-.mainSports .btn-primary {
-  background: #e30613 !important;
-  border-color: #e30613 !important;
-}
-
-.mainSports .btn-primary:hover {
-  background: #b90512 !important;
-  border-color: #b90512 !important;
-}
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus { border-color: var(--red); }
+.form-field textarea { height: 110px; resize: vertical; }

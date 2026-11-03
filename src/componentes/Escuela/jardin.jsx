@@ -1,72 +1,111 @@
-import React from "react";
-import './escuelas.css'
-import portJardin from '../imagenes/jardin-port.webp'
-import jardinUno from '../imagenes/jardinuno.webp'
-import jardinDos from '../imagenes/jardindos.webp'
-import jardinTres from '../imagenes/jardintres.webp'
+import React, { useState } from "react";
+import emailjs from "emailjs-com";
+import '../Instalaciones/instalaciones.css';
+import '../Deportes/sports.css';
+import portJardin from '../imagenes/jardin-port.webp';
+import jardinUno from '../imagenes/jardinuno.webp';
+import jardinDos from '../imagenes/jardindos.webp';
+import jardinTres from '../imagenes/jardintres.webp';
+
+const SERVICE_ID  = 'service_48vpef8';
+const TEMPLATE_ID = 'template_i6k9eib';
+const PUBLIC_KEY  = 'hRSiJamaLq6Y7oKoj';
+
+const VALORES = [
+  'Capaces de trabajar en equipo con conductas solidarias y respeto a las normas.',
+  'Desarrollados como agentes multiplicadores de la salud, favoreciendo la inclusión.',
+  'Que conozcan y autorregulen sus emociones con sólidos valores.',
+  'Preparados para competir sanamente en todos los órdenes de la vida.',
+  'Con hábitos saludables vinculados a la alimentación variada y equilibrada.',
+  'Que practiquen ejercicios físicos orientados al desarrollo motriz y la iniciación al deporte.',
+];
+
 function Jardin() {
+  const [form, setForm] = useState({ nombre: '', email: '', mensaje: '' });
+  const [notification, setNotification] = useState(null);
+  const [sending, setSending] = useState(false);
+
+  const handleChange = (e) => setForm({ ...form, [e.target.id]: e.target.value });
+
+  const notify = (msg, type) => {
+    setNotification({ msg, type });
+    setTimeout(() => setNotification(null), 3000);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSending(true);
+    emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+      nombre: form.nombre,
+      email: form.email,
+      nivel: 'Jardín de Infantes',
+      mensaje: form.mensaje,
+    }, PUBLIC_KEY)
+    .then(() => {
+      notify('Mensaje enviado con éxito ✅', 'success');
+      setForm({ nombre: '', email: '', mensaje: '' });
+    })
+    .catch(() => notify('Error al enviar ❌', 'error'))
+    .finally(() => setSending(false));
+  };
+
   return (
-    <main className="mainSports" style={{ marginTop: '8rem' }}>
-      <img src={portJardin} className="portadaBs col-lg-12 " alt="portadaBas" style={{ paddingTop: '10rem' }} />
-      <section className="container-fluid " >
-        <div className="row linea">
-          <div className=" contenedor col-lg-6 col-md-12 col-sm-12 row g-3" style={{ fontSize: '12px', marginTop: '14px' }}>
-            <h4 >Nivel Inicial</h4>
-            <div className="mx-auto"   >
-              <strong >El Club Belgrano con la meta de realizar una acción educativa, fundamentada en los intereses de los niños y proyectada a la comunidad con la integración activa de la familia belgranense; comienza en 1980 a dar sus primeros pasos en la Educación Formal a través del “Jardín de Infantes”
-                El Jardín fue aprobado (en Res.2384/83 Exp.2613-099067483 ) en el año 1983 teniendo como entidad propietaria hasta la fecha al Club Belgrano, la misma marca el rumbo en el Proyecto de la Institución a través de una educación integral, buscando formar personas:
-              </strong>
-              <ul>
-                <li>
-                  •	Capaces de trabajar en equipo,con conductas solidarias, trabajando para la paz, reconociendo sus derechos y deberes,
-                </li>
-                <li>•	Desarrollarlos como agentes multiplicadores de la salud, favoreciendo la inclusión</li>
-                <li>•	Que conozcan y autorregulen sus emociones, con sólidos valores y respeto a las normas.</li>
-                <li>•	Preparadas para competir sanamente en todos los órdenes de la vida.</li>
-                <li>•	Que tengan hábitos saludables vinculados a la alimentación variada y equilibrada,</li>
-                <li>•	Que practiquen ejercicios físicos orientados al desarrollo motríz y la iniciación al deporte.</li>
-              </ul>
-              <p className="introText">Estos valores se impregnan en el trabajo de los aprendizajes diarios de los contenidos formales, buscando que sean de alta calidad. </p>
-              <p className="introText">Los niños, al matricularse en la institución pasan a ser automáticamente socios del Club, lo que les permite no solo permanecer mayor cantidad de horas sino disfrutar del resto del día de estos beneficios. </p>
-              <p className="introText">La formación académica está acompañada por variados proyectos que en conjunto, contribuyen a cumplir con nuestro principal objetivo: la “EDUCACIÓN + DEPORTEcd”. </p>
-              <p className="introText">Algunos de esos proyectos son Educación Física con prácticas en tierra y acuáticas; Proyecto de Iniciación Deportiva; Proyecto de Nutrición; etc.</p>
-            </div>
-            <div className="mx-auto" >
-              <img className="fotosCamping" src={jardinUno} alt="" />
-            </div>
-            <div className="mx-auto" >
-              <img className="fotosCamping" src={jardinDos} alt="" />
-            </div>
-            <div className="mx-auto" >
-              <img className="fotosCamping" src={jardinTres} alt="" />
-            </div>
+    <main className="inst-page">
+      {notification && <div className={`contact-toast ${notification.type}`}>{notification.msg}</div>}
+
+      <section className="inst-hero">
+        <img src={portJardin} alt="Jardín de Infantes" />
+        <div className="inst-hero__overlay" />
+        <div className="inst-hero__content">
+          <span className="section-label">Escuelas</span>
+          <h1 className="inst-hero__title">Jardín de Infantes</h1>
+        </div>
+      </section>
+
+      <div className="inst-body">
+        <div className="inst-gallery">
+          <h4>Nivel Inicial</h4>
+          <p className="inst-intro">
+            El Club Belgrano comienza en 1980 su acción educativa a través del Jardín de Infantes, aprobado en 1983 (Res. 2384/83). Buscamos formar personas:
+          </p>
+          <ul className="inst-list">
+            {VALORES.map((v, i) => <li key={i}>{v}</li>)}
+          </ul>
+          <div className="inst-fotos" style={{ marginTop: '1rem' }}>
+            {[jardinUno, jardinDos, jardinTres].map((src, i) => (
+              <div className="inst-foto-item" key={i}>
+                <img src={src} alt={`Jardín foto ${i + 1}`} loading="lazy" />
+              </div>
+            ))}
           </div>
-
-
-          <form className=" col-lg-6 row g-3 formulario mx-auto" >
-            <h4>Contactar Para Inscripciones</h4>
-            <p>¡Obtendra una respuesta en la direccion del correo electronico que ingrese!</p>
-            <div className="col-md-6">
-              <label for="inputEmail4" className="form-label">Nombre</label>
-              <input type="email" className="form-control" id="inputEmail4" />
-            </div>
-            <div className="col-md-6">
-              <label for="inputPassword4" className="form-label">Email</label>
-              <input type="password" className="form-control" id="inputPassword4" />
-            </div>
-            <div className="col-12">
-              <label for="inputAddress2" className="form-label">Mensaje</label>
-              <input type="text" className="form-control" style={{ height: '80px' }} id="inputAddress2" />
-            </div>
-            <div className="col-12">
-              <button type="submit" id="probando" onclick="mensajeenviado()" className="btn btn-primary">Enviar</button>
-            </div>
-          </form>
-
         </div>
 
-      </section>
+        <div className="sport-contact">
+          <h4>Inscripciones</h4>
+          <p>Completá el formulario y te respondemos al mail ingresado.</p>
+          <form className="sport-form" onSubmit={handleSubmit}>
+            <div className="sport-form__row">
+              <div className="form-field">
+                <label htmlFor="nombre">Nombre</label>
+                <input type="text" id="nombre" value={form.nombre} onChange={handleChange} required placeholder="Tu nombre" />
+              </div>
+              <div className="form-field">
+                <label htmlFor="email">Email</label>
+                <input type="email" id="email" value={form.email} onChange={handleChange} required placeholder="tu@email.com" />
+              </div>
+            </div>
+            <div className="form-field">
+              <label htmlFor="mensaje">Mensaje</label>
+              <textarea id="mensaje" value={form.mensaje} onChange={handleChange} required placeholder="Consultá sobre inscripciones, vacantes, etc." />
+            </div>
+            <button type="submit" className="btn-cbsn" style={{ alignSelf: 'flex-start' }} disabled={sending}>
+              {sending ? 'Enviando...' : 'Enviar consulta'}
+            </button>
+          </form>
+        </div>
+      </div>
     </main>
-  )
+  );
 }
-export default Jardin
+
+export default Jardin;

@@ -1,17 +1,26 @@
-import React from "react";
 import './main.css';
-import {Link} from 'react-router-dom'
-
+import { Link } from "react-router-dom";
 import nutricionMain from '../imagenes/nutricion_main.webp';
-function MainAreaSalud(){
-    return(
-    <main style={{marginTop:'11rem'}} className="container-fluid mainSports">
-        <div className="row" >
-        <div className="col-lg-4 col-md-12 col-sm-12 mx-auto">
-                <img src={nutricionMain} className="imgMain" alt="" />
+import port from '../imagenes/nutricion_port.webp'
+function MainAreaSalud() {
+  return (
+    <main>
+      <section className="page-hero">
+        <img src={port} className="page-hero__img" alt="" />
+        <div className="page-hero__overlay" />
+        <div className="page-hero__content">
+          <span className="section-label">Club Belgrano San Nicolás</span>
+          <h1 className="page-hero__title">Área de Salud</h1>
         </div>
-        </div>
-   </main>
-    )
+      </section>
+      <div className="main-grid">
+        <Link to="/nutricion" className="main-card">
+          <img src={nutricionMain} alt="Nutrición" loading="lazy" />
+          <span className="main-card__label">Nutrición</span>
+        </Link>
+      </div>
+    </main>
+  );
 }
-export default MainAreaSalud
+
+export default MainAreaSalud;

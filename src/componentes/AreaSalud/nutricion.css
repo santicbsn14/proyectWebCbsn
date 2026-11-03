@@ -1,0 +1,166 @@
+/* ── Nutrición ───────────────────────────────────────────── */
+
+/* Profesional */
+.nutr-profesional {
+  margin-bottom: 1.5rem;
+}
+.nutr-prof-nombre {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--black);
+  margin: 0.4rem 0 0.75rem;
+  line-height: 1;
+}
+.nutr-prof-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* Horarios */
+.nutr-horarios {
+  margin-bottom: 2rem;
+}
+.nutr-block-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+.nutr-wa-btn {
+  display: inline-flex;
+  margin-top: 1.25rem;
+  text-decoration: none;
+}
+
+/* Guía pre-entrenamiento */
+.nutr-guia {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.nutr-guia-sub {
+  font-size: 0.88rem;
+  color: var(--gray-500);
+  margin: 0.5rem 0 1.25rem;
+  line-height: 1.5;
+}
+.nutr-block-title br { display: block; }
+
+/* Cards por tiempo */
+.nutr-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.nutr-card {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E8E8E8;
+}
+.nutr-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+.nutr-card__tiempo {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.7rem;
+  border-radius: 2rem;
+  color: var(--white);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nutr-card__titulo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--black);
+}
+.nutr-card__lista {
+  list-style: none;
+  padding: 0 1rem 0.9rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.nutr-card__lista li {
+  font-size: 0.85rem;
+  color: #444;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+.nutr-card__lista li::before {
+  content: '✓';
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* Colores por tiempo */
+.nutr-card--verde   .nutr-card__header { background: #F0FAF4; }
+.nutr-card--verde   .nutr-card__tiempo { background: #2D9E5F; }
+.nutr-card--verde   .nutr-card__lista li::before { color: #2D9E5F; }
+
+.nutr-card--amarillo .nutr-card__header { background: #FFFBF0; }
+.nutr-card--amarillo .nutr-card__tiempo { background: #D4A017; }
+.nutr-card--amarillo .nutr-card__lista li::before { color: #D4A017; }
+
+.nutr-card--naranja .nutr-card__header { background: #FFF5F0; }
+.nutr-card--naranja .nutr-card__tiempo { background: #E06820; }
+.nutr-card--naranja .nutr-card__lista li::before { color: #E06820; }
+
+.nutr-card--rojo    .nutr-card__header { background: #FFF0F2; }
+.nutr-card--rojo    .nutr-card__tiempo { background: var(--red); }
+.nutr-card--rojo    .nutr-card__lista li::before { color: var(--red); }
+
+/* Evitar */
+.nutr-evitar {
+  background: #FFF0F2;
+  border: 1px solid #FFD6DC;
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.nutr-evitar__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 0.9rem;
+}
+.nutr-evitar__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.nutr-evitar__item {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  background: var(--white);
+  border: 1px solid #FFD6DC;
+  border-radius: 2rem;
+  color: var(--red);
+}
+.inst-hero img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 40% top;
+  opacity: 0.5;
+}

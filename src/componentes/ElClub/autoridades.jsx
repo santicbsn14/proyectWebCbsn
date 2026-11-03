@@ -1,6 +1,6 @@
 import React from "react";
 import "./autoridades.css";
-import autoridades from "../imagenes/autoridades.jpg";
+
 
 function Autoridades() {
   return (
@@ -31,18 +31,18 @@ function Autoridades() {
           <div className="col-lg-4 autoridades-block">
             <h4 className="autoridades-heading">Titulares</h4>
             <ul className="autoridades-list">
-              <li><span className="cargo">Vice Presidente:</span> Sr. Jeronimo Galvan</li>
-              <li><span className="cargo">2º Vice Presidente:</span> Sr. Victor Arnone</li>
-              <li><span className="cargo">Secretario General:</span> Dr. Pablo D'Adamo</li>
-              <li><span className="cargo">Secretario de Actas:</span> Sr. Martin Cagrandi</li>
-              <li><span className="cargo">Tesorero:</span> Cdor. Sebastian Reviglio</li>
-              <li><span className="cargo">Pro Tesorero:</span> Sr. German Ghio</li>
-              <li><span className="cargo">Vocal Titular:</span> Dr. Mateo Ferrari</li>
-              <li><span className="cargo">Vocal Titular:</span> Dr. Jose Pendino</li>
-              <li><span className="cargo">Vocal Titular:</span> Sr. Hector Mazzolini</li>
-              <li><span className="cargo">Vocal Titular:</span> Sr. Ivan Amigo</li>
-              <li><span className="cargo">Vocal Titular:</span> Sr. Hernan Sereneli</li>
-              <li><span className="cargo">Vocal Titular:</span> Sr. Lucas Galvan</li>
+              <li><span className="cargo">Vicepresidente 1º:</span> Sr. Jerónimo Galván</li>
+              <li><span className="cargo">Vicepresidente 2º:</span> Sr. Víctor Arnone</li>
+              <li><span className="cargo">Secretario General:</span> Sr. Pablo D'Adamo</li>
+              <li><span className="cargo">Secretario de Actas:</span> Sr. Daniel Fabiano</li>
+              <li><span className="cargo">Tesorero:</span> Sr. Sebastián Reviglio</li>
+              <li><span className="cargo">Protesorero:</span> Sr. Pablo Mazzeo</li>
+              <li><span className="cargo">Vocal Titular:</span> Sr. Mateo Ferrari</li>
+              <li><span className="cargo">Vocal Titular:</span> Sr. José Pendino</li>
+              <li><span className="cargo">Vocal Titular:</span> Sr. Héctor Mazzolini</li>
+              <li><span className="cargo">Vocal Titular:</span> Sr. Martín Cagrandi</li>
+              <li><span className="cargo">Vocal Titular:</span> Sr. Hernán Serenelli</li>
+              <li><span className="cargo">Vocal Titular:</span> Sr. Lucas Galván</li>
             </ul>
           </div>
 
@@ -50,25 +50,14 @@ function Autoridades() {
             <h4 className="autoridades-heading">Suplentes</h4>
             <ul className="autoridades-list">
               <li><span className="cargo">Vocal Suplente:</span> Sr. Juan Carlos Acuña</li>
-              <li><span className="cargo">Vocal Suplente:</span> Dr. Gustavo Zelayeta</li>
-              <li><span className="cargo">Vocal Suplente:</span> Sr. Leandro Ghio</li>
-              <li><span className="cargo">Vocal Suplente:</span> Sr. Pablo Mazzeo</li>
-              <li><span className="cargo">Vocal Suplente:</span> Sr. Jose Marti</li>
-              <li><span className="cargo">Vocal Suplente:</span> Sr. Fernando Lopez del Sarto</li>
+              <li><span className="cargo">Vocal Suplente:</span> Sr. Gustavo Zelayeta</li>
+              <li><span className="cargo">Vocal Suplente:</span> Sr. Germán Ventimiglia</li>
+              <li><span className="cargo">Vocal Suplente:</span> Sr. Fernando López del Sarto</li>
+              <li><span className="cargo">Vocal Suplente:</span> Sr. Jorge Garavaglia*</li>
+              <li><span className="cargo">Vocal Suplente:</span> Sr. José Marti</li>
             </ul>
           </div>
 
-          <div className="col-lg-4 autoridades-block">
-            <h4 className="autoridades-heading">Tribunal de Disciplina</h4>
-            <ul className="autoridades-list">
-              <li><span className="cargo">Titular:</span> Sr. Javier Solis</li>
-              <li><span className="cargo">Titular:</span> Dr. Jose A. Corral</li>
-              <li><span className="cargo">Titular:</span> Sr. Jose Eterovich</li>
-              <li><span className="cargo">Suplente:</span> Sr. Arnoldo Baquela</li>
-              <li><span className="cargo">Suplente:</span> Sra. Valerina Rudenko</li>
-              <li><span className="cargo">Suplente:</span> Sr. Edgardo Lazzarino</li>
-            </ul>
-          </div>
         </div>
       </section>
     </main>
