@@ -41,7 +41,7 @@ import AgendaDos from './componentes/Agenda/AgendaDos.jsx';
 import AgendaDetail from './componentes/AgendaDetail/AgendaDetail.jsx';
 import HorariosCompletos from './componentes/Horarios/HorariosCompletos.jsx';
 import InfoUtil from './componentes/InfoUtil/InfoUtil.jsx';
-import QRLanding from './componentes/QRLanding/QRLanding.jsx';
+import QRLanding from './componentes/QrLanding/QrLanding.jsx';
 import Nutricion from './componentes/AreaSalud/nutricion.jsx';
 
 function App() {
