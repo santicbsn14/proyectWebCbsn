@@ -186,3 +186,13 @@
 .form-field textarea:focus,
 .form-field select:focus { border-color: var(--red); }
 .form-field textarea { height: 110px; resize: vertical; }
+
+/* Texto descriptivo arriba de los horarios */
+.sport-intro {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--gray-700);
+  margin-bottom: 2.5rem;
+  max-width: 65ch;
+}

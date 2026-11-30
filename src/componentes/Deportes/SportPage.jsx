@@ -9,6 +9,7 @@ import emailjs from "emailjs-com";
 import { getSchedules } from "../../client";
 import logoNuevo from '../imagenes/logoNuevo.webp';
 import './sports.css';
+import sportDescriptions from './sportDescriptions';
 
 const SERVICE_ID  = 'service_48vpef8';
 const TEMPLATE_ID = 'template_k6x5n0i';
@@ -82,6 +83,7 @@ function SportPage({ name, portada }) {
 
         {/* Horarios */}
         <div className="sport-schedules">
+          {sportDescriptions[name] && <p className="sport-intro">{sportDescriptions[name]}</p>}
           <h4>Horarios</h4>
 
           {!sportData && (
