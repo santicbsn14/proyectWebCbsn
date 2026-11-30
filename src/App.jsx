@@ -48,7 +48,7 @@ function App() {
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
-    setTimeout(() => setLoading(false), 1800);
+    setTimeout(() => setLoading(false), 1799);
   }, []);
 
   if (loading) {
