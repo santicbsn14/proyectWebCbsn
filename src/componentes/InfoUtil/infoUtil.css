@@ -192,3 +192,36 @@
   .iu-temporada-row { grid-template-columns: 1.4fr 1fr 1fr 1fr; font-size: 0.72rem; }
   .iu-temporada-header { font-size: 0.62rem; }
 }
+
+/* ── Agregados: datos de temporada ── */
+.iu-card__meta {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--gray-500);
+  margin: -0.25rem 0 0.75rem;
+}
+.iu-block + .iu-block { margin-top: 1.25rem; }
+.iu-subhead {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0.75rem 0 0.25rem;
+}
+.iu-temporada-table--3 .iu-temporada-header,
+.iu-temporada-table--3 .iu-temporada-row { grid-template-columns: 2fr 1fr 1fr; }
+.iu-steps {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.iu-steps li { font-size: 0.88rem; line-height: 1.5; color: #444; }
+.iu-steps li::marker { color: var(--red); font-weight: 700; }
+@media (max-width: 420px) {
+  .iu-temporada-table--3 .iu-temporada-header,
+  .iu-temporada-table--3 .iu-temporada-row { grid-template-columns: 1.4fr 1fr 1fr; }
+}

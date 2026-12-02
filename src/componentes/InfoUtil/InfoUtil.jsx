@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "./infoUtil.css";
 
+const WHATSAPP = '+54 9 3364 32-2466';
+
 const HORARIOS_SEDE = [
   { dia: 'Lunes a Jueves', horario: '08:00 a 00:00 hs' },
   { dia: 'Viernes y Sábado', horario: '08:00 a 02:00 hs' },
@@ -8,9 +10,32 @@ const HORARIOS_SEDE = [
 ];
 
 const HORARIOS_CAMPING = [
-  { dia: 'Lunes a Viernes', horario: '14:00 a 22:00 hs' },
-  { dia: 'Sábado y Domingo', horario: '11:00 a 22:00 hs' },
-  { dia: 'Verano (todas)', horario: '10:00 a 00:00 hs' },
+  { dia: 'Domingo a Jueves', horario: '10:00 a 00:00 hs' },
+  { dia: 'Viernes', horario: '10:00 a 01:00 hs' },
+  { dia: 'Sábado', horario: '10:00 a 02:00 hs' },
+];
+
+const HORARIOS_PILETA_CAMPING = [
+  { dia: 'Lunes a Viernes', horario: '12:00 a 20:00 hs' },
+  { dia: 'Sábado y Domingo', horario: '11:00 a 20:00 hs' },
+];
+
+const TRASLADOS = [
+  {
+    titulo: 'Lunes a Viernes',
+    ida:    ['13:30', '13:46', '14:10'],
+    vuelta: ['20:50', '20:30', '20:10'],
+  },
+  {
+    titulo: 'Sábados',
+    ida:    ['12:50 · 13:50', '13:06 · 14:06', '13:30 · 14:30'],
+    vuelta: ['21:40', '21:05', '20:50'],
+  },
+  {
+    titulo: 'Domingos',
+    ida:    ['13:50 · 14:50', '14:06 · 15:06', '14:30 · 15:30'],
+    vuelta: ['20:50', '20:16', '20:00'],
+  },
 ];
 
 const HORARIOS_SECRETARIA = [
@@ -49,11 +74,24 @@ const PILETA = [
   { tipo: 'Aquagym', precio: '$32.000' },
 ];
 
+const DIA_PILETA = [
+  {
+    titulo: 'Socios',
+    semana: ['$15.000', '$10.000', '$6.000'],
+    finde:  ['$35.000', '$19.000', '$6.000'],
+  },
+  {
+    titulo: 'No socios',
+    semana: ['$28.000', '$14.000', '$10.000'],
+    finde:  ['$49.000', '$22.000', '$10.000'],
+  },
+];
+
 const TEMPORADA = [
-  { tipo: 'Grupo Familiar', contado: '$660.000', cuotas: '6 x $136.400', total: '$818.400' },
-  { tipo: 'Activo',         contado: '$298.000', cuotas: '6 x $61.600',  total: '$369.600' },
-  { tipo: 'Menor',          contado: '$164.000', cuotas: '6 x $34.000',  total: '$204.000' },
-  { tipo: 'Deportista (13-25 años)', contado: '$80.000', cuotas: '—', total: '—' },
+  { tipo: 'Grupo Familiar',            contado: '$772.000', tarjeta: '$796.704' },
+  { tipo: 'Activo',                    contado: '$349.000', tarjeta: '$360.168' },
+  { tipo: 'Menor',                     contado: '$192.000', tarjeta: '$198.144' },
+  { tipo: 'Deportista (13 a 25 años)', contado: '$85.000',  tarjeta: '$87.720' },
 ];
 
 const SECTIONS = [
@@ -65,6 +103,25 @@ const SECTIONS = [
   { id: 'app',      label: '📱 App' },
   { id: 'contacto', label: '📞 Contacto' },
 ];
+
+function GridTable({ columns, rows, priceCells = false }) {
+  return (
+    <div className="iu-temporada-table">
+      <div className="iu-temporada-header">
+        <span></span>
+        {columns.map(c => <span key={c}>{c}</span>)}
+      </div>
+      {rows.map(r => (
+        <div key={r.label} className="iu-temporada-row">
+          <span className="iu-temporada-tipo">{r.label}</span>
+          {r.values.map((v, i) => (
+            <span key={i} className={priceCells ? 'iu-price' : undefined}>{v}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function HorarioTable({ rows }) {
   return (
@@ -114,7 +171,31 @@ export default function InfoUtil() {
             </div>
             <div className="iu-card">
               <h3 className="iu-card__title">🏕️ Camping</h3>
+              <p className="iu-card__meta">Temporada de verano · Km 234, RN 9</p>
               <HorarioTable rows={HORARIOS_CAMPING} />
+            </div>
+            <div className="iu-card">
+              <h3 className="iu-card__title">🏊 Pileta del Camping</h3>
+              <HorarioTable rows={HORARIOS_PILETA_CAMPING} />
+            </div>
+            <div className="iu-card">
+              <h3 className="iu-card__title">🚌 Traslados al Camping</h3>
+              <p className="iu-card__meta">Diciembre 2026 · EVSHA, línea 502</p>
+              {TRASLADOS.map(t => (
+                <div key={t.titulo} className="iu-block">
+                  <h4 className="iu-subhead">{t.titulo}</h4>
+                  <GridTable
+                    columns={['Golf', 'Centro', 'Camping']}
+                    rows={[
+                      { label: 'Ida', values: t.ida },
+                      { label: 'Vuelta', values: t.vuelta },
+                    ]}
+                  />
+                </div>
+              ))}
+              <p className="iu-card__text" style={{ marginTop: '1rem' }}>
+                Ante cualquier consulta, comunicate con Secretaría o por WhatsApp al {WHATSAPP}.
+              </p>
             </div>
             <div className="iu-card">
               <h3 className="iu-card__title">🗂️ Secretaría General</h3>
@@ -173,35 +254,41 @@ export default function InfoUtil() {
             <div className="iu-card iu-card--highlight">
               <h3 className="iu-card__title">✅ ¿Cómo asociarse?</h3>
               <p className="iu-card__text">
-                Para hacerte socio del Club Belgrano solo tenés que acercarte a <strong>Secretaría</strong>, completar un formulario y listo. Es un trámite personal y se hace directamente en el club.
+                Sumarte a la familia de Club Belgrano es muy fácil. Acercate a <strong>Secretaría</strong>, completá el formulario y en pocos minutos ya sos socio. Es un trámite personal y se hace directamente en el club.
+              </p>
+              <p className="iu-card__text" style={{ marginTop: '0.75rem' }}>
+                Te esperamos de lunes a viernes de 08:00 a 20:00 hs y los sábados de 08:30 a 12:30 hs. ¿Tenés dudas? Escribinos por WhatsApp al {WHATSAPP}.
               </p>
             </div>
             <div className="iu-card">
               <h3 className="iu-card__title">🏠 Beneficios — Sede Pellegrini</h3>
+              <p className="iu-card__meta">Todo lo que necesitás para entrenar y compartir, en pleno centro.</p>
               <ul className="iu-list">
+                <li>Deportes para todas las edades, todo el año</li>
                 <li>Vestuarios con duchas</li>
-                <li>3 quinchos equipados</li>
-                <li>Cantina</li>
-                <li>Infraestructura deportiva completa</li>
-                <li>Parrillas</li>
+                <li>3 quinchos equipados para tus reuniones y festejos</li>
+                <li>Parrillas y cantina</li>
+                <li>App exclusiva para socios: ingresá a la sede y reservá quinchos y canchas de tenis desde el celular</li>
               </ul>
             </div>
             <div className="iu-card">
               <h3 className="iu-card__title">🏕️ Beneficios — Camping</h3>
+              <p className="iu-card__meta">Tu lugar para disfrutar del verano y del aire libre.</p>
               <ul className="iu-list">
-                <li>Vestuarios con duchas</li>
-                <li>2 quinchos cerrados + 1 galería</li>
+                <li>Pileta en temporada de verano, con precio especial para socios</li>
+                <li>Traslado en colectivo</li>
+                <li>2 quinchos cerrados y 1 galería</li>
                 <li>La Casona</li>
-                <li>Juegos infantiles</li>
-                <li>Cantina</li>
-                <li>Parrillas</li>
+                <li>Juegos infantiles para los más chicos</li>
+                <li>Parrillas y cantina</li>
+                <li>Vestuarios con duchas</li>
                 <li>Infraestructura deportiva</li>
               </ul>
             </div>
             <div className="iu-card">
               <h3 className="iu-card__title">ℹ️ Bajas</h3>
               <p className="iu-card__text">
-                Si querés darte de baja, contactate con secretaría. Si volvés antes de los 2 años, se aplica una multa según política del club.
+                Si querés darte de baja, contactate con Secretaría. Tené en cuenta que, si volvés a asociarte antes de los 2 años, se aplica una multa según la política del club.
               </p>
             </div>
           </div>
@@ -210,7 +297,7 @@ export default function InfoUtil() {
         {active === 'pileta' && (
           <div className="iu-section">
             <div className="iu-card">
-              <h3 className="iu-card__title">🏊 Valores de Pileta</h3>
+              <h3 className="iu-card__title">🏊 Natación — Clases y entrenamiento</h3>
               <div className="iu-table">
                 {PILETA.map((p, i) => (
                   <div key={i} className="iu-table__row">
@@ -220,8 +307,26 @@ export default function InfoUtil() {
                 ))}
               </div>
             </div>
+            <div className="iu-card">
+              <h3 className="iu-card__title">☀️ Día de pileta — Camping</h3>
+              <p className="iu-card__meta">Temporada 2026/2027 · Lunes a viernes de 12:00 a 20:00 hs · Sábados y domingos de 11:00 a 20:00 hs</p>
+              {DIA_PILETA.map(d => (
+                <div key={d.titulo} className="iu-block">
+                  <h4 className="iu-subhead">{d.titulo}</h4>
+                  <GridTable
+                    columns={['Mayores', 'Menores', 'Infantil']}
+                    rows={[
+                      { label: 'Lunes a Viernes', values: d.semana },
+                      { label: 'Sáb., dom. y feriados', values: d.finde },
+                    ]}
+                    priceCells
+                  />
+                </div>
+              ))}
+            </div>
             <div className="iu-card iu-card--highlight">
-              <p className="iu-card__text">Para horarios completos de natación consultá en secretaría o escribinos por WhatsApp.</p>
+              <h3 className="iu-card__title">¿Venís seguido? Asociarte te conviene más</h3>
+              <p className="iu-card__text">Para conocer los horarios de natación, consultá en Secretaría o escribinos por WhatsApp al {WHATSAPP}.</p>
             </div>
           </div>
         )}
@@ -231,25 +336,23 @@ export default function InfoUtil() {
             <div className="iu-card iu-card--highlight">
               <h3 className="iu-card__title">☀️ Temporada Verano 2026/2027</h3>
               <p className="iu-card__text">
-                Pileta del Club de Campo — RN9 KM 234.<br />
-                <strong>Preventa hasta el 31 de julio.</strong>
+                Pileta del Club de Campo — RN9, Km 234.<br />
+                <strong>Preventa de diciembre: asegurá tu verano al mejor precio.</strong>
               </p>
             </div>
             <div className="iu-card">
               <h3 className="iu-card__title">💰 Valores por categoría</h3>
-              <div className="iu-temporada-table">
+              <div className="iu-temporada-table iu-temporada-table--3">
                 <div className="iu-temporada-header">
                   <span>Categoría</span>
                   <span>Contado</span>
-                  <span>6 cuotas</span>
-                  <span>Tot. fin.</span>
+                  <span>Tarjeta (1 cuota)</span>
                 </div>
                 {TEMPORADA.map((p, i) => (
                   <div key={i} className="iu-temporada-row">
                     <span className="iu-temporada-tipo">{p.tipo}</span>
                     <span className="iu-price">{p.contado}</span>
-                    <span>{p.cuotas}</span>
-                    <span>{p.total}</span>
+                    <span>{p.tarjeta}</span>
                   </div>
                 ))}
               </div>
@@ -257,7 +360,7 @@ export default function InfoUtil() {
             <div className="iu-card">
               <h3 className="iu-card__title">💳 Modalidad de pago</h3>
               <p className="iu-card__text">
-                <strong>Financiado:</strong> efectivo, débito automático en tarjeta o en cuenta.<br />
+                <strong>Financiado:</strong> efectivo o débito automático en tarjeta o en cuenta.<br />
                 <span style={{ fontSize: '0.82rem', color: 'var(--gray-500)' }}>La primera cuota se abona solo en efectivo.</span>
               </p>
             </div>
@@ -269,20 +372,31 @@ export default function InfoUtil() {
             <div className="iu-card iu-card--highlight">
               <h3 className="iu-card__title">📱 App del Club</h3>
               <p className="iu-card__text">
-                Bajá la app <strong>Simple Solutions</strong> desde Play Store o App Store.
+                Descargá la app exclusiva para socios y tené el club siempre a mano.
               </p>
+              <h4 className="iu-subhead">Empezá en 3 pasos</h4>
+              <ol className="iu-steps">
+                <li>Descargá la aplicación <strong>Simple Solutions</strong> desde Play Store o App Store.</li>
+                <li>Completá el formulario de registro dentro de la app.</li>
+                <li>Ingresá tu <strong>número de socio</strong>. Si no lo tenés, pedilo en Secretaría o por WhatsApp al {WHATSAPP}.</li>
+              </ol>
               <p className="iu-card__text" style={{ marginTop: '0.75rem' }}>
-                Para obtener tu usuario y contraseña completá el formulario en la app. Te van a pedir el <strong>número de socio</strong>, que podés solicitar en secretaría o por WhatsApp.
+                <strong>¡Listo!</strong> Vas a recibir tu usuario y contraseña para empezar a usarla.
               </p>
             </div>
             <div className="iu-card">
               <h3 className="iu-card__title">¿Qué podés hacer desde la app?</h3>
               <ul className="iu-list">
+                <li>Ingresar a la Sede Pellegrini</li>
                 <li>Reservar quinchos</li>
+                <li>Reservar canchas de tenis</li>
                 <li>Ver tu estado de cuenta</li>
                 <li>Consultar actividades</li>
-                <li>Gestionar tu membresía</li>
+                <li>Gestionar tus datos de socio</li>
               </ul>
+              <p className="iu-card__meta" style={{ margin: '0.75rem 0 0' }}>
+                ¿Todavía no sos socio? Asociate y empezá a disfrutar de todos los beneficios del club.
+              </p>
             </div>
           </div>
         )}
